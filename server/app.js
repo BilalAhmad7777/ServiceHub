@@ -19,5 +19,24 @@ app.post("/test", (req, res) => {
 });
 });
 
+app.get("/test-error", (req, res) => {
+  throw new Error("Something went wrong!");
+});
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "Route not found"
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+
+  res.status(500).json({
+    success: false,
+    message: "Internal server error"
+  });
+});
 
 export default app;
