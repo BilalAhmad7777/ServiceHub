@@ -1,26 +1,14 @@
 //Configure and export the Express application(Use)
 import express from "express";
+import testRoutes from "./routes/testRoutes.js";
 const app = express();
 
 
 app.use(express.json());
+app.use("/api", testRoutes);
 
 app.get("/", (req, res) => {
   res.send("ServiceHub API is running successfully!");
-});
-
-
-app.post("/test", (req, res) => {
-  console.log(req.body);
-
-  res.status(201).json({
-  message: "Data received successfully!",
-  receivedData: req.body
-});
-});
-
-app.get("/test-error", (req, res) => {
-  throw new Error("Something went wrong!");
 });
 
 app.use((req, res) => {
