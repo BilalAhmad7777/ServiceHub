@@ -1,15 +1,26 @@
 import express from "express";
 
+import {
+  testController,
+  getTestUsers,
+  getTestUserById,
+  updateTestUser,
+  deleteTestUser
+} from "../controllers/testController.js";
+
 const router = express.Router();
 
-router.post("/test", (req, res) => {
-  console.log(req.body);
+router.post("/test", testController);
 
-  res.status(201).json({
-    message: "Data received successfully!",
-    receivedData: req.body
-  });
-});
+router.get("/users", getTestUsers);
+
+router.get("/user/:id", getTestUserById);
+
+router.put("/user/:id", updateTestUser);
+
+router.delete("/user/:id", deleteTestUser);
+
+
 
 router.get("/test-error", (req, res) => {
   throw new Error("Something went wrong!");
